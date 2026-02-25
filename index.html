@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio.Family — Their Voice Lives On. Locally. Forever Yours.</title>
+  <meta name="description" content="Clone a loved one's voice locally on your own device. No cloud, no corporations, no data harvesting. Built by people, for people. Family-owned forever.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔊</text></svg>">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- NAVIGATION                                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </div>
+        Audio.Family
+      </a>
+      <div class="nav__links">
+        <a href="#problem" class="nav__link">Why</a>
+        <a href="#solution" class="nav__link">Solution</a>
+        <a href="#how-it-works" class="nav__link">How It Works</a>
+        <a href="#pricing" class="nav__link">Pricing</a>
+        <a href="#vision" class="nav__link">Vision</a>
+      </div>
+      <a href="#pricing" class="btn btn--primary nav__cta desktop-only">Get Started</a>
+      <div class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div class="nav__mobile" id="mobile-nav">
+    <a href="#problem">Why</a>
+    <a href="#solution">Solution</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#vision">Vision</a>
+    <a href="#pricing" class="btn btn--primary btn--lg" style="margin-top: 1rem;">Get Started</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 1: HERO                                 -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section section--hero hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="container">
+      <div class="hero__content">
+        <span class="badge badge--success hero__badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          100% Local · Zero Cloud
+        </span>
+
+        <h1 class="hero__title">
+          Their voice <span class="text-gradient">lives on.</span><br>
+          Locally. Forever yours.
+        </h1>
+
+        <p class="hero__subtitle">
+          Clone the voice of anyone in your family — on your own device, never touching a server.
+          For guidance, goodbyes, bedtime stories, and moments that matter.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#pricing" class="btn btn--primary btn--lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download for Your Family
+          </a>
+          <a href="#how-it-works" class="btn btn--secondary btn--lg">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero__waveform">
+          <canvas id="waveform-canvas"></canvas>
+        </div>
+
+        <div class="hero__trust">
+          <span class="hero__trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No account required
+          </span>
+          <span class="hero__trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Works fully offline
+          </span>
+          <span class="hero__trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Open-source engine
+          </span>
+          <span class="hero__trust-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Family-encrypted
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 2: THE PROBLEM                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section problem" id="problem">
+    <div class="container">
+      <span class="section__label reveal">The Problem</span>
+      <h2 class="section__title reveal reveal--delay-1">The alternative is a <span class="text-gradient--warm">digital prison.</span></h2>
+      <p class="section__subtitle reveal reveal--delay-2">
+        Corporate voice cloning means your loved one's voice sits on someone else's server, behind someone else's paywall, under someone else's terms.
+      </p>
+
+      <div class="problem__grid">
+        <div class="card problem__card reveal">
+          <div class="card__icon card__icon--danger">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="card__title">Locked Behind Subscriptions</h3>
+          <p class="card__text">Miss a payment? Your mother's voice is held hostage. Companies profit from your grief — monthly, forever.</p>
+        </div>
+
+        <div class="card problem__card reveal reveal--delay-1">
+          <div class="card__icon card__icon--danger">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3 class="card__title">Surveillance by Design</h3>
+          <p class="card__text">Every word your family records is uploaded, analyzed, and stored on corporate servers. Your most intimate memories — their training data.</p>
+        </div>
+
+        <div class="card problem__card reveal reveal--delay-2">
+          <div class="card__icon card__icon--danger">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="card__title">Deepfake Liability</h3>
+          <p class="card__text">If a company holds the voice model, they can license it, sell it, or lose it in a breach. Scammers don't need much.</p>
+        </div>
+
+        <div class="card problem__card reveal reveal--delay-3">
+          <div class="card__icon card__icon--danger">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <h3 class="card__title">Company Dies, Voice Dies</h3>
+          <p class="card__text">Startups shut down. Servers go offline. If your family's voice lives on their infrastructure, it dies with them.</p>
+        </div>
+      </div>
+
+      <div class="problem__callout reveal">
+        <span class="problem__callout-icon">⚠️</span>
+        <p class="problem__callout-text">
+          If this technology is not built <strong>by the people, for the people</strong> — your loved ones become digital ghosts trapped in a corporate prison. We refuse to let that happen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 3: THE SOLUTION                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section solution" id="solution">
+    <div class="container">
+      <div class="text-center">
+        <span class="section__label reveal">The Solution</span>
+        <h2 class="section__title reveal reveal--delay-1" style="margin-left:auto; margin-right:auto;">Built by people. <span class="text-gradient">Owned by family.</span></h2>
+        <p class="section__subtitle reveal reveal--delay-2" style="margin-left:auto; margin-right:auto;">
+          Audio.Family runs entirely on your device. No servers, no accounts, no uploads. Your voice model is encrypted with a key only your family holds.
+        </p>
+      </div>
+
+      <div class="solution__grid">
+        <div class="card reveal">
+          <div class="card__icon card__icon--success">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="card__title">100% Local Processing</h3>
+          <p class="card__text">Voice cloning happens on your computer or device. Nothing leaves your home network. Ever.</p>
+        </div>
+
+        <div class="card reveal reveal--delay-1">
+          <div class="card__icon card__icon--primary">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="card__title">Family-Key Encryption</h3>
+          <p class="card__text">Your voice model is encrypted with a key generated by your family. No master key. No backdoor. Only you.</p>
+        </div>
+
+        <div class="card reveal reveal--delay-2">
+          <div class="card__icon card__icon--warm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="card__title">Immediate Family Only</h3>
+          <p class="card__text">Access is limited to people you choose. Share the family key with those who matter — no one else.</p>
+        </div>
+
+        <div class="card reveal reveal--delay-1">
+          <div class="card__icon card__icon--success">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3 class="card__title">Open-Source Engine</h3>
+          <p class="card__text">The voice cloning engine is AGPLv3 — fully auditable, community-maintained, and transparent.</p>
+        </div>
+
+        <div class="card reveal reveal--delay-2">
+          <div class="card__icon card__icon--primary">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          </div>
+          <h3 class="card__title">Pay Once, Own Forever</h3>
+          <p class="card__text">No subscriptions. No recurring fees. One purchase gives your entire family lifetime access.</p>
+        </div>
+
+        <div class="card reveal reveal--delay-3">
+          <div class="card__icon card__icon--warm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6l3 1 2-2 2 2 2-2 2 2 2-2 2 2 3-1v14H3z"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3 class="card__title">One-Click Data Wipe</h3>
+          <p class="card__text">Delete everything instantly. Because it's on your device, deletion is real — not a "please trust us" checkbox.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 4: HOW IT WORKS                         -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="text-center">
+        <span class="section__label reveal">How It Works</span>
+        <h2 class="section__title reveal reveal--delay-1" style="margin-left:auto; margin-right:auto;">Three steps. <span class="text-gradient">Zero cloud.</span></h2>
+        <p class="section__subtitle reveal reveal--delay-2" style="margin-left:auto; margin-right:auto;">
+          From recording to preservation in under an hour. No technical skills required.
+        </p>
+      </div>
+
+      <div class="how-it-works__steps">
+        <div class="step reveal">
+          <div class="step__number">1</div>
+          <div class="step__content">
+            <h3 class="step__title">Record Their Voice</h3>
+            <p class="step__text">
+              Use our guided prompts to record 30–60 minutes of natural speech. We provide conversation starters, life questions, and story prompts that capture their unique tone, cadence, and personality. Just hit record and talk.
+            </p>
+          </div>
+        </div>
+
+        <div class="step reveal reveal--delay-1">
+          <div class="step__number">2</div>
+          <div class="step__content">
+            <h3 class="step__title">Clone Locally</h3>
+            <p class="step__text">
+              Our AI engine processes the recording entirely on your device. No internet needed. Within minutes, a voice model is generated and encrypted with your family's key. The original recordings stay on your machine — nowhere else.
+            </p>
+          </div>
+        </div>
+
+        <div class="step reveal reveal--delay-2">
+          <div class="step__number">3</div>
+          <div class="step__content">
+            <h3 class="step__title">Share with Family</h3>
+            <p class="step__text">
+              Transfer the encrypted voice model to family members via USB, local network, or any method you trust. They can use it to hear guidance, play bedtime stories, or create an obituary recording — all offline, all private, all yours.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 5: USE CASES                            -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="text-center">
+        <span class="section__label reveal">Use Cases</span>
+        <h2 class="section__title reveal reveal--delay-1" style="margin-left:auto; margin-right:auto;">From bedtime stories to <span class="text-gradient--warm">final goodbyes.</span></h2>
+        <p class="section__subtitle reveal reveal--delay-2" style="margin-left:auto; margin-right:auto;">
+          A voice is more than sound — it's comfort, identity, and connection. Here's how families use Audio.Family.
+        </p>
+      </div>
+
+      <div class="use-cases__grid">
+        <div class="card use-case-card reveal">
+          <span class="use-case-card__emoji">📖</span>
+          <h3 class="card__title">Bedtime Stories</h3>
+          <p class="card__text">Grandma can read bedtime stories even when she's not there — in her real voice, with her real warmth.</p>
+        </div>
+
+        <div class="card use-case-card reveal reveal--delay-1">
+          <span class="use-case-card__emoji">🕊️</span>
+          <h3 class="card__title">Obituary & Memorial</h3>
+          <p class="card__text">Let them speak at their own funeral. A final message, in their own voice, saying what they wanted to say.</p>
+        </div>
+
+        <div class="card use-case-card reveal reveal--delay-2">
+          <span class="use-case-card__emoji">🧭</span>
+          <h3 class="card__title">Life Guidance</h3>
+          <p class="card__text">Record advice for milestones — graduations, weddings, first heartbreak. Hear their wisdom when you need it most.</p>
+        </div>
+
+        <div class="card use-case-card reveal reveal--delay-1">
+          <span class="use-case-card__emoji">🎵</span>
+          <h3 class="card__title">Family Recipes Narrated</h3>
+          <p class="card__text">That secret recipe is better when narrated by the person who perfected it. Hear their voice walk you through every step.</p>
+        </div>
+
+        <div class="card use-case-card reveal reveal--delay-2">
+          <span class="use-case-card__emoji">💬</span>
+          <h3 class="card__title">Letters from the Heart</h3>
+          <p class="card__text">Turn written letters into spoken words. Birthday wishes, anniversary notes, or just "I love you" — in their voice.</p>
+        </div>
+
+        <div class="card use-case-card reveal reveal--delay-3">
+          <span class="use-case-card__emoji">🏠</span>
+          <h3 class="card__title">Family History Archive</h3>
+          <p class="card__text">Preserve their stories, their accent, their laugh. A living audio archive passed down through generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 6: TRUST & PRIVACY                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section trust" id="trust">
+    <div class="container">
+      <div class="text-center">
+        <span class="section__label reveal">Trust & Privacy</span>
+        <h2 class="section__title reveal reveal--delay-1" style="margin-left:auto; margin-right:auto;">Your voice. Your device. <span class="text-gradient">Your rules.</span></h2>
+        <p class="section__subtitle reveal reveal--delay-2" style="margin-left:auto; margin-right:auto;">
+          We don't just claim privacy — we prove it. Here's how.
+        </p>
+      </div>
+
+      <div class="trust__grid">
+        <div class="trust-item reveal">
+          <div class="trust-item__icon">🔒</div>
+          <h3 class="trust-item__title">No Servers</h3>
+          <p class="trust-item__text">Zero cloud infrastructure. The app has no server to phone home to. Disconnect your internet — it still works perfectly.</p>
+        </div>
+
+        <div class="trust-item reveal reveal--delay-1">
+          <div class="trust-item__icon">🔍</div>
+          <h3 class="trust-item__title">Auditable Code</h3>
+          <p class="trust-item__text">The cloning engine is open-source. Security researchers, developers, and anyone can inspect every line.</p>
+        </div>
+
+        <div class="trust-item reveal reveal--delay-2">
+          <div class="trust-item__icon">🗑️</div>
+          <h3 class="trust-item__title">True Deletion</h3>
+          <p class="trust-item__text">Delete means delete. No shadow copies, no backups on our end. Because there is no "our end".</p>
+        </div>
+
+        <div class="trust-item reveal reveal--delay-3">
+          <div class="trust-item__icon">🛡️</div>
+          <h3 class="trust-item__title">Anti-Acquisition Pledge</h3>
+          <p class="trust-item__text">If this project is ever acquired, all source code and voice models are released to the public domain. No exceptions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 7: PRICING                              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="text-center">
+        <span class="section__label reveal">Pricing</span>
+        <h2 class="section__title reveal reveal--delay-1" style="margin-left:auto; margin-right:auto;">Fair for <span class="text-gradient">every family.</span></h2>
+        <p class="section__subtitle reveal reveal--delay-2" style="margin-left:auto; margin-right:auto;">
+          One-time purchase. No subscriptions. Your entire immediate family gets lifetime access.
+        </p>
+      </div>
+
+      <div class="pricing__grid">
+        <!-- Community Tier -->
+        <div class="pricing-card reveal">
+          <div class="pricing-card__name">Community</div>
+          <div class="pricing-card__price">Free</div>
+          <p class="pricing-card__desc">Open-source engine for developers &amp; technical users</p>
+          <div class="pricing-card__features">
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Core voice cloning engine
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Command-line interface
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              100% offline processing
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Community support
+            </div>
+          </div>
+          <a href="#" class="btn btn--secondary" style="width:100%;">View on GitHub</a>
+        </div>
+
+        <!-- Family Tier (Featured) -->
+        <div class="pricing-card pricing-card--featured reveal reveal--delay-1">
+          <span class="badge badge--primary" style="position:absolute; top: -12px; left: 50%; transform: translateX(-50%);">Most Popular</span>
+          <div class="pricing-card__name">Family</div>
+          <div class="pricing-card__price">$79 <span>one-time</span></div>
+          <p class="pricing-card__desc">Everything your family needs — beautifully simple</p>
+          <div class="pricing-card__features">
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Beautiful desktop GUI app
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Guided recording prompts
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Family-key encryption
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              3 recording kit packs included
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Windows, Mac & Linux
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Unlimited family members
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Priority email support
+            </div>
+          </div>
+          <a href="#" class="btn btn--primary" style="width:100%;">Get Audio.Family</a>
+        </div>
+
+        <!-- Pay What You Can -->
+        <div class="pricing-card reveal reveal--delay-2">
+          <div class="pricing-card__name">Pay What You Can</div>
+          <div class="pricing-card__price" style="font-size: var(--fs-2xl);">You Decide</div>
+          <p class="pricing-card__desc">For families facing hardship — no one should be priced out of preserving a voice</p>
+          <div class="pricing-card__features">
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Full Family plan features
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              No verification needed
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Pay $0 to $79 — your choice
+            </div>
+            <div class="pricing-card__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              No judgment, no questions
+            </div>
+          </div>
+          <a href="#" class="btn btn--warm" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Choose Your Price
+          </a>
+        </div>
+      </div>
+
+      <p class="pricing__note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        We also accept Bitcoin &amp; Lightning via BTCPay Server — self-hosted, of course.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 8: VISION / TESTIMONIALS                -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section class="section vision" id="vision">
+    <div class="container">
+      <span class="section__label reveal">Our Vision</span>
+
+      <div class="vision__manifesto reveal reveal--delay-1">
+        <p class="vision__quote">
+          "We refuse to build the cage.<br>
+          <span class="text-gradient">We build the key.</span>"
+        </p>
+        <p class="vision__text">
+          Voice cloning will happen whether we like it or not. The only question is: who controls it? Corporations who monetize grief? Or families who simply want to remember? We chose families. We chose local. We chose open. This is software that exists to
+          serve people — and the moment it stops doing that, the code goes free.
+        </p>
+      </div>
+
+      <div class="vision__testimonials">
+        <div class="testimonial reveal">
+          <p class="testimonial__quote">We recorded Dad three months before he passed. My daughter still asks to hear his bedtime story. It's the most precious thing we own.</p>
+          <p class="testimonial__author">Sarah M.</p>
+          <p class="testimonial__role">Early Beta Tester</p>
+        </div>
+
+        <div class="testimonial reveal reveal--delay-1">
+          <p class="testimonial__quote">As a developer, I've audited the code. There's genuinely no telemetry, no call-home, nothing. What they say is what they ship.</p>
+          <p class="testimonial__author">Marcus R.</p>
+          <p class="testimonial__role">Open-Source Contributor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 9: FOOTER                               -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__brand-name">
+            <div class="nav__logo-icon" style="width:28px; height:28px; border-radius:8px; font-size:14px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </div>
+            Audio.Family
+          </div>
+          <p class="footer__brand-text">
+            Local-first voice cloning for families. No cloud, no subscriptions, no compromise. Built by people, for people.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Product</h4>
+          <div class="footer__links">
+            <a href="#how-it-works" class="footer__link">How It Works</a>
+            <a href="#pricing" class="footer__link">Pricing</a>
+            <a href="#use-cases" class="footer__link">Use Cases</a>
+            <a href="#" class="footer__link">Download</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Trust</h4>
+          <div class="footer__links">
+            <a href="#trust" class="footer__link">Privacy Promise</a>
+            <a href="#" class="footer__link">Open Source</a>
+            <a href="#" class="footer__link">Security Audit</a>
+            <a href="#" class="footer__link">Anti-Acquisition Pledge</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title">Community</h4>
+          <div class="footer__links">
+            <a href="#" class="footer__link">GitHub</a>
+            <a href="#" class="footer__link">Discussions</a>
+            <a href="#" class="footer__link">Contribute</a>
+            <a href="#" class="footer__link">Sponsor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">© 2026 Audio.Family — Built with love, not venture capital.</p>
+        <div class="footer__socials">
+          <!-- GitHub -->
+          <a href="#" class="footer__social" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+          <!-- Twitter / X -->
+          <a href="#" class="footer__social" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- Nostr -->
+          <a href="#" class="footer__social" aria-label="Nostr">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.5 14.5c-1.5 1-3.5 1.5-5.5.5s-3-3-2.5-5 2.5-3.5 4.5-3 3.5 2 3.5 4-.5 2.5-.5 2.5l1 1z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>
